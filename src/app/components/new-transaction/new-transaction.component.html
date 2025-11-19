@@ -1,0 +1,80 @@
+<div class="container">
+  <h1>New Transaction</h1>
+
+  <mat-card class="form-card">
+    <mat-card-header>
+      <mat-card-title>Calculate Change</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="transactionForm" (ngSubmit)="calculateChange()" class="transaction-form">
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Currency</mat-label>
+            <mat-select formControlName="currencyCode" required>
+              <mat-option *ngFor="let currency of currencies" [value]="currency.code">
+                {{ currency.code }} - {{ currency.name }} ({{ currency.symbol }})
+              </mat-option>
+            </mat-select>
+            <mat-error>Currency is required</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Amount Owed</mat-label>
+            <input matInput type="number" formControlName="amountOwed" min="0.01" step="0.01" required>
+            <span matPrefix>{{ getCurrencySymbol() }}</span>
+            <mat-error>Valid amount owed is required</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Amount Paid</mat-label>
+            <input matInput type="number" formControlName="amountPaid" min="0.01" step="0.01" required>
+            <span matPrefix>{{ getCurrencySymbol() }}</span>
+            <mat-error>Valid amount paid is required</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="button-row">
+          <button mat-raised-button
+                  color="primary"
+                  type="submit"
+                  [disabled]="!transactionForm.valid || loading"
+                  class="calculate-button">
+            <span *ngIf="!loading">Calculate Change</span>
+            <span *ngIf="loading">Calculating...</span>
+            <mat-spinner *ngIf="loading" diameter="20" class="spinner"></mat-spinner>
+          </button>
+
+          <button mat-stroked-button
+                  type="button"
+                  (click)="resetForm()"
+                  class="reset-button">
+            Reset
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <div *ngIf="calculated" class="result-section">
+    <mat-card class="result-card">
+      <mat-card-header>
+        <mat-card-title>
+          Change Due: {{ getCurrencySymbol() }}{{ changeDue.toFixed(2) }}
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <h3>Breakdown:</h3>
+        <mat-list class="breakdown-list">
+          <mat-list-item *ngFor="let item of breakdown" class="breakdown-item">
+            <span class="denomination">{{ item.displayName }}</span>
+            <span class="multiplier">×</span>
+            <span class="count">{{ item.count }}</span>
+          </mat-list-item>
+          <mat-list-item *ngIf="breakdown.length === 0" class="no-change">
+            No change due
+          </mat-list-item>
+        </mat-list>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,98 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.table-container {
+  position: relative;
+  min-height: 200px;
+}
+
+.transactions-table {
+  width: 100%;
+}
+
+.date-cell {
+  white-space: nowrap;
+}
+
+.currency-cell {
+  font-weight: bold;
+}
+
+.amount-cell {
+  text-align: right;
+}
+
+.change-cell {
+  text-align: right;
+  font-size: 1.1em;
+}
+
+.actions-cell {
+  text-align: center;
+}
+
+.details-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.no-data {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+  .no-data mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+
+  .no-data p {
+    margin: 8px 0;
+    font-size: 16px;
+  }
+
+.hint {
+  font-size: 14px !important;
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .header-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+    .header-row h1 {
+      margin: 0;
+      text-align: center;
+    }
+
+  .transactions-table {
+    font-size: 14px;
+  }
+
+  .details-button span {
+    display: none;
+  }
+
+  .details-button mat-icon {
+    margin: 0;
+  }
+}

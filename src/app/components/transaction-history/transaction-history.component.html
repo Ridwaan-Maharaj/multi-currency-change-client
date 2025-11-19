@@ -1,0 +1,86 @@
+<div class="container">
+  <div class="header-row">
+    <h1>Transaction History</h1>
+    <button mat-raised-button
+            color="primary"
+            (click)="loadTransactions()"
+            [disabled]="loading">
+      <mat-icon>refresh</mat-icon>
+      Refresh
+    </button>
+  </div>
+
+  <mat-card>
+    <mat-card-content>
+      <div class="table-container">
+        <table mat-table [dataSource]="transactions" class="transactions-table">
+
+          <!-- Date Column -->
+          <ng-container matColumnDef="date">
+            <th mat-header-cell *matHeaderCellDef>Date & Time</th>
+            <td mat-cell *matCellDef="let transaction" class="date-cell">
+              {{ formatDate(transaction.transactionDate) }}
+            </td>
+          </ng-container>
+
+          <!-- Currency Column -->
+          <ng-container matColumnDef="currency">
+            <th mat-header-cell *matHeaderCellDef>Currency</th>
+            <td mat-cell *matCellDef="let transaction" class="currency-cell">
+              {{ transaction.currencyCode }}
+            </td>
+          </ng-container>
+
+          <!-- Owed Column -->
+          <ng-container matColumnDef="owed">
+            <th mat-header-cell *matHeaderCellDef>Amount Owed</th>
+            <td mat-cell *matCellDef="let transaction" class="amount-cell">
+              {{ getCurrencySymbol(transaction.currencyCode) }}{{ transaction.amountOwed.toFixed(2) }}
+            </td>
+          </ng-container>
+
+          <!-- Paid Column -->
+          <ng-container matColumnDef="paid">
+            <th mat-header-cell *matHeaderCellDef>Amount Paid</th>
+            <td mat-cell *matCellDef="let transaction" class="amount-cell">
+              {{ getCurrencySymbol(transaction.currencyCode) }}{{ transaction.amountPaid.toFixed(2) }}
+            </td>
+          </ng-container>
+
+          <!-- Change Column -->
+          <ng-container matColumnDef="change">
+            <th mat-header-cell *matHeaderCellDef>Change Due</th>
+            <td mat-cell *matCellDef="let transaction" class="change-cell">
+              <strong>{{ getCurrencySymbol(transaction.currencyCode) }}{{ transaction.changeDue.toFixed(2) }}</strong>
+            </td>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let transaction" class="actions-cell">
+              <button mat-stroked-button
+                      color="primary"
+                      (click)="viewDetails(transaction)"
+                      class="details-button">
+                <mat-icon>visibility</mat-icon>
+                Details
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <div *ngIf="transactions.length === 0 && !loading" class="no-data">
+          <mat-icon>receipt_long</mat-icon>
+          <p>No transactions found.</p>
+          <p class="hint">Complete a transaction to see it here.</p>
+        </div>
+
+        <mat-progress-bar *ngIf="loading" mode="indeterminate"></mat-progress-bar>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

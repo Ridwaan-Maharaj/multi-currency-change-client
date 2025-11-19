@@ -1,0 +1,31 @@
+<div class="app-container">
+  <mat-toolbar color="primary" class="app-toolbar">
+    <div class="toolbar-content">
+      <div class="brand">
+        <mat-icon class="brand-icon">currency_exchange</mat-icon>
+        <span class="brand-text">{{ title }}</span>
+      </div>
+
+      <nav class="nav-links">
+        <a mat-button
+           routerLink="/new"
+           routerLinkActive="active"
+           class="nav-link">
+          <mat-icon>add_circle</mat-icon>
+          New Transaction
+        </a>
+        <a mat-button
+           routerLink="/history"
+           routerLinkActive="active"
+           class="nav-link">
+          <mat-icon>history</mat-icon>
+          Transaction History
+        </a>
+      </nav>
+    </div>
+  </mat-toolbar>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

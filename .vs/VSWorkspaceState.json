@@ -1,0 +1,12 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\src\\app",
+    "\\src\\app\\components",
+    "\\src\\app\\components\\new-transaction",
+    "\\src\\app\\components\\transaction-history",
+    "\\src\\app\\models",
+    "\\src\\app\\services"
+  ],
+  "PreviewInSolutionExplorer": false
+}
